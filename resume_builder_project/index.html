@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResuBuild Pro - Elite Resume Builder</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- html2pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header Bar -->
+  <header class="app-header">
+    <div class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-file-invoice"></i></div>
+      <div class="logo-text">
+        <h1>ResuBuild <span class="accent-text">Pro</span></h1>
+        <p>Craft your professional story</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-load-sample" class="btn btn-secondary">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span>Sample Data</span>
+      </button>
+      <button id="btn-clear-form" class="btn btn-danger">
+        <i class="fa-solid fa-trash-can"></i>
+        <span>Clear</span>
+      </button>
+      <button id="btn-download" class="btn btn-primary">
+        <i class="fa-solid fa-cloud-arrow-down"></i>
+        <span>Download PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Workspace Container -->
+  <main class="app-workspace">
+    
+    <!-- Left Panel: Form Inputs -->
+    <section class="control-panel">
+      <!-- Section: Choose Template -->
+      <div class="card selector-card">
+        <div class="form-header" onclick="toggleCardCollapse(this)">
+          <h2 class="section-title"><i class="fa-solid fa-palette"></i> Choose Template</h2>
+          <i class="fa-solid fa-chevron-up collapse-icon"></i>
+        </div>
+        <div class="form-body">
+          <div class="template-grid">
+            <!-- 1. Modern Azure -->
+            <div class="template-option active" data-template="modern">
+              <div class="template-preview modern-preview">
+                <div class="p-sidebar"></div>
+                <div class="p-content">
+                  <div class="p-line-lg"></div>
+                  <div class="p-line-sm"></div>
+                  <div class="p-line-md"></div>
+                </div>
+              </div>
+              <div class="template-label">
+                <strong>Modern Azure</strong>
+                <span>Azure Sidebar layout</span>
+              </div>
+            </div>
+            <!-- 2. Classic Plain -->
+            <div class="template-option" data-template="plain">
+              <div class="template-preview plain-preview">
+                <div class="p-content-full">
+                  <div class="p-line-lg-center"></div>
+                  <div class="p-line-sm-center"></div>
+                  <div class="p-line-md"></div>
+                </div>
+              </div>
+              <div class="template-label">
+                <strong>Classic Plain</strong>
+                <span>Traditional Serif B&amp;W</span>
+              </div>
+            </div>
+            <!-- 3. Executive Margins -->
+            <div class="template-option" data-template="executive">
+              <div class="template-preview executive-preview">
+                <div class="p-left-col">
+                  <div class="p-block-sm"></div>
+                  <div class="p-block-sm"></div>
+                </div>
+                <div class="p-right-col">
+                  <div class="p-line-lg"></div>
+                  <div class="p-line-md"></div>
+                </div>
+              </div>
+              <div class="template-label">
+                <strong>Executive</strong>
+                <span>Margin labels, clean details</span>
+              </div>
+            </div>
+            <!-- 4. Slate Banner -->
+            <div class="template-option" data-template="slate-banner">
+              <div class="template-preview slate-banner-preview">
+                <div class="p-top-banner"></div>
+                <div class="p-content-split">
+                  <div class="p-left-wide">
+                    <div class="p-line-lg"></div>
+                  </div>
+                  <div class="p-right-narrow">
+                    <div class="p-line-sm"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="template-label">
+                <strong>Slate Banner</strong>
+                <span>Header band, split content</span>
+              </div>
+            </div>
+            <!-- 5. Developer Code -->
+            <div class="template-option" data-template="developer">
+              <div class="template-preview developer-preview">
+                <div class="p-terminal-header"></div>
+                <div class="p-terminal-body">
+                  <div class="p-code-line-1"></div>
+                  <div class="p-code-line-2"></div>
+                </div>
+              </div>
+              <div class="template-label">
+                <strong>Developer</strong>
+                <span>Monospace tech-style</span>
+              </div>
+            </div>
+            <!-- 6. Timeline Visualizer -->
+            <div class="template-option" data-template="timeline">
+              <div class="template-preview timeline-preview">
+                <div class="p-timeline-axis"></div>
+                <div class="p-timeline-content">
+                  <div class="p-line-lg"></div>
+                  <div class="p-line-sm"></div>
+                </div>
+              </div>
+              <div class="template-label">
+                <strong>Timeline</strong>
+                <span>Infographic history timeline</span>
+              </div>
+            </div>
+            <!-- 7. Teal Border -->
+            <div class="template-option" data-template="teal-border">
+              <div class="template-preview teal-preview">
+                <div class="p-left-edge"></div>
+                <div class="p-content">
+                  <div class="p-line-lg"></div>
+                  <div class="p-line-md"></div>
+                </div>
+              </div>
+              <div class="template-label">
+                <strong>Teal Accent</strong>
+                <span>Left border accent bar</span>
+              </div>
+            </div>
+            <!-- 8. Academic CV -->
+            <div class="template-option" data-template="academic">
+              <div class="template-preview academic-preview">
+                <div class="p-double-line"></div>
+                <div class="p-content-full">
+                  <div class="p-line-lg-center"></div>
+                  <div class="p-line-md"></div>
+                </div>
+              </div>
+              <div class="template-label">
+                <strong>Academic</strong>
+                <span>Formal centered academic CV</span>
+              </div>
+            </div>
+            <!-- 9. Grid Cards -->
+            <div class="template-option" data-template="grid-cards">
+              <div class="template-preview grid-preview">
+                <div class="p-grid-top"></div>
+                <div class="p-grid-blocks">
+                  <div class="p-grid-box"></div>
+                  <div class="p-grid-box"></div>
+                </div>
+              </div>
+              <div class="template-label">
+                <strong>Grid Cards</strong>
+                <span>Visual card portfolio grid</span>
+              </div>
+            </div>
+            <!-- 10. Compact Corporate -->
+            <div class="template-option" data-template="compact">
+              <div class="template-preview compact-preview">
+                <div class="p-content-full-dense">
+                  <div class="p-line-lg-dense"></div>
+                  <div class="p-line-md-dense"></div>
+                  <div class="p-line-sm-dense"></div>
+                </div>
+              </div>
+              <div class="template-label">
+                <strong>Compact</strong>
+                <span>High density business layout</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Personal Information -->
+      <div class="card form-card">
+        <div class="form-header" onclick="toggleCardCollapse(this)">
+          <h2 class="section-title"><i class="fa-solid fa-user-tie"></i> Personal Details</h2>
+          <i class="fa-solid fa-chevron-up collapse-icon"></i>
+        </div>
+        <div class="form-body">
+          <div class="form-grid">
+            <div class="form-group col-span-2">
+              <label for="input-fullname">Full Name</label>
+              <input type="text" id="input-fullname" placeholder="e.g. John Doe">
+            </div>
+            <div class="form-group col-span-2">
+              <label for="input-jobtitle">Professional Title</label>
+              <input type="text" id="input-jobtitle" placeholder="e.g. Senior Software Engineer">
+            </div>
+            <div class="form-group">
+              <label for="input-email">Email Address</label>
+              <input type="email" id="input-email" placeholder="e.g. john.doe@example.com">
+            </div>
+            <div class="form-group">
+              <label for="input-phone">Phone Number</label>
+              <input type="tel" id="input-phone" placeholder="e.g. +1 555-0199">
+            </div>
+            <div class="form-group">
+              <label for="input-location">Location</label>
+              <input type="text" id="input-location" placeholder="e.g. San Francisco, CA">
+            </div>
+            <div class="form-group">
+              <label for="input-website">Website / Portfolio</label>
+              <input type="url" id="input-website" placeholder="e.g. johndoe.dev">
+            </div>
+            <div class="form-group">
+              <label for="input-linkedin">LinkedIn Profile</label>
+              <input type="text" id="input-linkedin" placeholder="e.g. linkedin.com/in/johndoe">
+            </div>
+            <div class="form-group">
+              <label for="input-github">GitHub / Behance</label>
+              <input type="text" id="input-github" placeholder="e.g. github.com/johndoe">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Profile Summary -->
+      <div class="card form-card">
+        <div class="form-header" onclick="toggleCardCollapse(this)">
+          <h2 class="section-title"><i class="fa-solid fa-address-card"></i> Professional Summary</h2>
+          <i class="fa-solid fa-chevron-up collapse-icon"></i>
+        </div>
+        <div class="form-body">
+          <div class="form-group col-span-2">
+            <label for="input-summary">Write a brief overview of your skills and career objectives</label>
+            <textarea id="input-summary" rows="4" placeholder="Innovative Software Engineer with 5+ years of experience building scalable web solutions..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Work Experience -->
+      <div class="card form-card">
+        <div class="form-header" onclick="toggleCardCollapse(this)">
+          <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Work Experience</h2>
+          <i class="fa-solid fa-chevron-up collapse-icon"></i>
+        </div>
+        <div class="form-body">
+          <div id="experience-list" class="dynamic-list">
+            <!-- Dynamic experience fields added here -->
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-add-experience">
+            <i class="fa-solid fa-plus"></i> Add Work Experience
+          </button>
+        </div>
+      </div>
+
+      <!-- Section: Education -->
+      <div class="card form-card">
+        <div class="form-header" onclick="toggleCardCollapse(this)">
+          <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+          <i class="fa-solid fa-chevron-up collapse-icon"></i>
+        </div>
+        <div class="form-body">
+          <div id="education-list" class="dynamic-list">
+            <!-- Dynamic education fields added here -->
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-add-education">
+            <i class="fa-solid fa-plus"></i> Add Education
+          </button>
+        </div>
+      </div>
+
+      <!-- Section: Projects -->
+      <div class="card form-card">
+        <div class="form-header" onclick="toggleCardCollapse(this)">
+          <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> Key Projects</h2>
+          <i class="fa-solid fa-chevron-up collapse-icon"></i>
+        </div>
+        <div class="form-body">
+          <div id="project-list" class="dynamic-list">
+            <!-- Dynamic project fields added here -->
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-add-project">
+            <i class="fa-solid fa-plus"></i> Add Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Section: Skills & Technologies -->
+      <div class="card form-card">
+        <div class="form-header" onclick="toggleCardCollapse(this)">
+          <h2 class="section-title"><i class="fa-solid fa-gears"></i> Skills</h2>
+          <i class="fa-solid fa-chevron-up collapse-icon"></i>
+        </div>
+        <div class="form-body">
+          <div class="form-group">
+            <label for="input-skills">Key Skills (separate with commas)</label>
+            <input type="text" id="input-skills" placeholder="e.g. JavaScript, React, Node.js, Python, AWS, Docker">
+            <div class="skills-helper">
+              Separate your skills with commas. They will automatically render as tags.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Languages & Certifications -->
+      <div class="card form-card">
+        <div class="form-header" onclick="toggleCardCollapse(this)">
+          <h2 class="section-title"><i class="fa-solid fa-award"></i> Languages &amp; Certifications</h2>
+          <i class="fa-solid fa-chevron-up collapse-icon"></i>
+        </div>
+        <div class="form-body">
+          <div class="form-grid">
+            <div class="form-group col-span-2">
+              <label for="input-certifications">Certifications (separate with commas)</label>
+              <input type="text" id="input-certifications" placeholder="e.g. AWS Certified Solutions Architect, Certified Scrum Master">
+            </div>
+            <div class="form-group col-span-2">
+              <label for="input-languages">Languages (separate with commas)</label>
+              <input type="text" id="input-languages" placeholder="e.g. English (Fluent), Spanish (Conversational)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Live Preview -->
+    <section class="preview-panel">
+      <div class="preview-sticky-wrapper">
+        <div class="preview-actions">
+          <span class="preview-badge"><i class="fa-solid fa-eye"></i> Live Preview</span>
+          <div class="zoom-controls">
+            <button id="btn-zoom-out" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+            <span id="zoom-indicator">100%</span>
+            <button id="btn-zoom-in" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+          </div>
+        </div>
+        
+        <!-- Document Canvas Container -->
+        <div class="resume-canvas-outer">
+          <div id="resume-preview-container" class="resume-preview template-modern">
+            <!-- Render Target for templates. Filled by app.js. -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 ResuBuild Pro. Designed with a premium blue &amp; white palette.</p>
+  </footer>
+
+  <script src="app.js?v=1.0.4"></script>
+</body>
+</html>
